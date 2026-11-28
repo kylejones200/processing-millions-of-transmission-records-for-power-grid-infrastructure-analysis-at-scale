@@ -15,11 +15,11 @@ from typing import Any
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import signalplot
+
+plt.style.use(Path(__file__).with_name("article.mplstyle"))
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
 logger = logging.getLogger(__name__)
-signalplot.apply(font_family="serif")
 
 
 @dataclass
@@ -264,7 +264,7 @@ def plot_voltage_distribution(service: TransmissionLinesService, plot: bool = Fa
                 va="center",
             )
 
-        signalplot.save("grid_voltage_distribution.png")
+        plt.savefig("grid_voltage_distribution.png")
 
 
 def plot_utility_territories(service: TransmissionLinesService, plot: bool = False):
@@ -282,7 +282,7 @@ def plot_utility_territories(service: TransmissionLinesService, plot: bool = Fal
         ax2.set_xlabel("Network Miles")
         ax2.set_title("Top 10 Utilities by Network Length")
         ax2.invert_yaxis()
-        signalplot.save("grid_utility_territories.png")
+        plt.savefig("grid_utility_territories.png")
 
 
 def plot_critical_corridors(service: TransmissionLinesService, plot: bool = False):
@@ -305,7 +305,7 @@ def plot_critical_corridors(service: TransmissionLinesService, plot: bool = Fals
         plt.ylabel("Number of Parallel Lines")
         plt.title("Critical Transmission Corridors\n(bubble size = criticality score)")
         plt.colorbar(label="Criticality Score")
-        signalplot.save("grid_critical_corridors.png")
+        plt.savefig("grid_critical_corridors.png")
 
 
 def plot_hierarchy_breakdown(hierarchy: dict[str, dict[str, float]], plot: bool = False):
@@ -322,7 +322,7 @@ def plot_hierarchy_breakdown(hierarchy: dict[str, dict[str, float]], plot: bool 
         # Network miles
         ax2.pie(miles, labels=categories, autopct="%1.0f mi", colors=colors, startangle=90)
         ax2.set_title("Network Length by Voltage Class")
-        signalplot.save("grid_voltage_hierarchy.png")
+        plt.savefig("grid_voltage_hierarchy.png")
 
 
 def main():
