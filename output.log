@@ -1,0 +1,112 @@
+Data: seeded synthetic grid (seed 42, 50,000 lines)
+Total Transmission Lines: 50,000
+In service: 44,985
+Total Network Length: 470,338 miles
+Average Voltage: 288 kV
+Unique Owners: 15
+States covered: 10
+Overhead / underground lines: 47,404 / 2,596
+
+Voltage class distribution:
+  345-765      22,372 (44.74%)
+  220-287      20,199 (40.40%)
+  100-161       7,429 (14.86%)
+
+Top 10 Utilities by Line Count:
+  American Electric Power                  |  3,417 lines |   31,830 miles
+  Southern Company                         |  3,411 lines |   31,431 miles
+  Xcel Energy                              |  3,399 lines |   32,069 miles
+  Dominion Energy                          |  3,399 lines |   32,435 miles
+  SPP                                      |  3,364 lines |   31,167 miles
+  FirstEnergy                              |  3,345 lines |   31,246 miles
+  Duke Energy                              |  3,345 lines |   32,012 miles
+  ERCOT                                    |  3,329 lines |   30,678 miles
+  MISO                                     |  3,322 lines |   30,663 miles
+  Entergy                                  |  3,312 lines |   30,826 miles
+
+Grid Connectivity Analysis:
+  Backbone lines (>=345 kV): 22,372 (44.7%)
+  Unique substations: 1,000
+  Maximum parallel lines: 3
+
+Top 10 Critical Transmission Corridors:
+Substation 1                   Substation 2                   Lines  Max kV   Score 
+------------------------------------------------------------------------------------------
+SUB_987                        SUB_598                        2      765      86.2  
+SUB_184                        SUB_660                        3      765      85.7  
+SUB_189                        SUB_211                        2      765      76.0  
+SUB_443                        SUB_324                        3      500      74.7  
+SUB_159                        SUB_132                        2      765      74.4  
+SUB_567                        SUB_56                         2      765      74.1  
+SUB_319                        SUB_499                        2      765      73.3  
+SUB_148                        SUB_697                        2      765      73.1  
+SUB_270                        SUB_42                         2      765      73.1  
+SUB_924                        SUB_636                        2      765      72.9  
+
+Transmission Grid Voltage Hierarchy:
+==========================================================================================
+
+Ultra-High Voltage (>=500 kV)
+  Lines: 4,941 (9.9% of total)
+  Network length: 45,376 miles
+  Average voltage: 553 kV
+  Unique owners: 15
+  Overhead: 95.0%
+
+Extra-High Voltage (345-499 kV)
+  Lines: 17,431 (34.9% of total)
+  Network length: 164,393 miles
+  Average voltage: 345 kV
+  Unique owners: 15
+  Overhead: 94.8%
+
+High Voltage (220-344 kV)
+  Lines: 20,199 (40.4% of total)
+  Network length: 190,600 miles
+  Average voltage: 230 kV
+  Unique owners: 15
+  Overhead: 94.8%
+
+Sub-Transmission (100-219 kV)
+  Lines: 7,429 (14.9% of total)
+  Network length: 69,969 miles
+  Average voltage: 138 kV
+  Unique owners: 15
+  Overhead: 94.7%
+
+Major Transmission Owners:
+Utility                                  Lines    Miles      Avg kV   In Service
+------------------------------------------------------------------------------------------
+American Electric Power                  3,417    31,830     287      89.8%
+Southern Company                         3,411    31,431     290      90.1%
+Dominion Energy                          3,399    32,435     287      89.5%
+Xcel Energy                              3,399    32,069     286      90.3%
+SPP                                      3,364    31,167     289      91.1%
+Duke Energy                              3,345    32,012     290      89.3%
+FirstEnergy                              3,345    31,246     289      90.0%
+ERCOT                                    3,329    30,678     288      90.2%
+MISO                                     3,322    30,663     289      90.0%
+Entergy                                  3,312    30,826     287      88.8%
+CAISO                                    3,302    30,549     289      90.1%
+Berkshire Hathaway Energy                3,289    31,690     285      90.2%
+Exelon                                   3,283    31,499     288      89.7%
+NextEra Energy                           3,272    30,878     290      90.5%
+PJM                                      3,211    31,364     290      89.8%
+
+Generated interactive grid map: outputs/grid_map.geojson
+  Lines included: 10,000
+  Total available: 50,000
+
+Transmission Capacity Analysis
+Forecast Peak Load: 28,500 MW
+Total Corridor Capacity: 149,400 MW
+Utilization: 19.1%
+Capacity Adequate: Yes
+
+Corridor Breakdown:
+  SUB_987: 53,550 MW (107 lines)
+  SUB_184: 50,250 MW (97 lines)
+  SUB_189: 45,600 MW (94 lines)
+
+figure: figures/voltage_hierarchy.png
+figure: figures/utility_territories.png
