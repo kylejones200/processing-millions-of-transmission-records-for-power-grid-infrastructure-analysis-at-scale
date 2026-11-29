@@ -1,39 +1,45 @@
 [project]
-name = "processing-millions-of-transmission-records-for-power-grid-infrastructure-analys"
+name = "transmission-grid"
 version = "0.1.0"
-description = "Companion code for Medium article: processing millions of transmission records for power grid infrastructure analysis at scale"
+description = "Companion code for the Medium article 'Processing Millions of Transmission Records for Power Grid Infrastructure Analysis at Scale': HIFLD statistics, critical corridors, voltage hierarchy, owners, GeoJSON and capacity."
 readme = "README.md"
 requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Kyle Jones" }]
 dependencies = [
-    "pydantic>=2.10.0",
-    "pytest>=8.0",
-    "matplotlib>=3.10.9",
-    "numpy>=2.4.4",
-    "pandas>=2.3.3",
-    "pyyaml>=6.0.3",
+    "matplotlib>=3.9",
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "pyarrow>=17.0",
 ]
 
-[tool.uv]
-package = false
+[project.scripts]
+transmission-grid = "transmission_grid.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.11",
+]
+
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/transmission_grid"]
 
 [tool.ruff]
 target-version = "py312"
 line-length = 100
+extend-exclude = ["article.md"]
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "UP"]
+select = ["E", "F", "I", "UP", "B", "PLR2004", "T201"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["PLR2004", "T201"]
+".pre-commit/**" = ["PLR2004"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["."]
-
-[build-system]
-requires = ["maturin>=1.7,<2.0"]
-build-backend = "maturin"
-
-# Optional Rust extension — build with:
-#   pip install maturin && maturin develop --release -m rust/py/Cargo.toml
-[tool.maturin]
-manifest-path = "rust/py/Cargo.toml"
-module-name = "processing_millions_of_transmission_records_for_power_grid_infrastructure_analysis_at_scale_rs"
-
