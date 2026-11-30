@@ -1,46 +1,56 @@
-"""Tests for loading and generating transmission line records."""
+"""Lengths, ends and voltage codes."""
+
+from __future__ import annotations
 
 import numpy as np
-import pandas as pd
 import pytest
+import shapely
+from shapely.geometry import LineString, MultiLineString
 
-from transmission_grid.config import SyntheticGridConfig
-from transmission_grid.data import generate_synthetic_lines, load_lines, standardize_lines
+from transmission_grid.analysis import check_shape_length
+from transmission_grid.config import COL_MILES, COL_VOLTAGE, resolve_data_file
+from transmission_grid.data import find_ends, measure_lengths
 
 
-def test_standardize_marks_missing_voltage_and_adds_aliases():
-    raw = pd.DataFrame(
-        {"VOLTAGE": [345, -999999], "START_LAT": [1.0, 2.0], "START_LON": [3.0, 4.0]}
+def test_geodesic_length_known_values():
+    geometry = np.array(
+        [
+            LineString([(0, 0), (1, 0)]),
+            LineString([(0, 60), (1, 60)]),
+            MultiLineString([[(0, 0), (1, 0)], [(5, 0), (6, 0)]]),
+        ]
     )
-    out = standardize_lines(raw)
-    assert out["VOLTAGE"].iloc[0] == 345
-    assert np.isnan(out["VOLTAGE"].iloc[1])
-    assert out["latitude"].tolist() == [1.0, 2.0]
-    assert out["longitude"].tolist() == [3.0, 4.0]
+    geodesic, mercator = measure_lengths(geometry)
+    # One degree of longitude: 111,319.49 m on the WGS84 equator, 55,800 m at 60 degrees.
+    assert geodesic[0] == pytest.approx(111_319.49, abs=0.01)
+    assert geodesic[1] == pytest.approx(55_800, abs=5)
+    assert geodesic[2] == pytest.approx(2 * geodesic[0])
+    # Web Mercator keeps the equatorial length at every latitude.
+    assert mercator == pytest.approx([mercator[0], mercator[0], 2 * mercator[0]])
 
 
-def test_synthetic_grid_is_seeded_and_has_article_columns():
-    cfg = SyntheticGridConfig(n_lines=500)
-    first, second = generate_synthetic_lines(cfg), generate_synthetic_lines(cfg)
-    pd.testing.assert_frame_equal(first, second)
-    for column in ("ID", "VOLTAGE", "VOLT_CLASS", "OWNER", "STATUS", "TYPE", "SUB_1", "SUB_2"):
-        assert column in first.columns
-    assert set(first["VOLTAGE"]) <= set(cfg.voltages_kv)
-    assert set(first.loc[first["VOLTAGE"] >= 345, "VOLT_CLASS"]) == {"345-765"}
-    other = generate_synthetic_lines(SyntheticGridConfig(n_lines=500, seed=7))
-    assert not first["SUB_1"].equals(other["SUB_1"])
+def test_ends_of_multipart_lines():
+    geometry = np.array([MultiLineString([[(0, 0), (1, 0)], [(5, 0), (6, 1)]])])
+    assert find_ends(geometry).tolist() == [[0, 0, 6, 1]]
 
 
-@pytest.mark.parametrize("suffix", [".csv", ".parquet"])
-def test_load_lines_reads_csv_and_parquet(tmp_path, lines, suffix):
-    path = tmp_path / f"lines{suffix}"
-    raw = lines.drop(columns=["latitude", "longitude"])
-    raw.to_csv(path, index=False) if suffix == ".csv" else raw.to_parquet(path)
-    loaded = load_lines(path)
-    assert len(loaded) == len(lines)
-    assert loaded["VOLTAGE"].isna().sum() == 1
+def test_shape_length_column_is_web_mercator_not_ground_length(real_lines):
+    low, middle, high = check_shape_length(real_lines)
+    assert middle == pytest.approx(1.0, abs=1e-3)
+    ground_m = real_lines[COL_MILES] * 1609.344
+    assert (real_lines["Shape__Length"] / ground_m).median() > 1.3  # 45 degrees north
 
 
-def test_load_lines_missing_file_raises(tmp_path):
-    with pytest.raises(FileNotFoundError):
-        load_lines(tmp_path / "absent.parquet")
+def test_missing_voltage_is_nan(service):
+    voltages = service.lines_data[COL_VOLTAGE]
+    assert voltages.isna().sum() == 1
+    assert voltages.min() == 230
+
+
+def test_geometry_is_decoded(real_lines):
+    assert shapely.is_geometry(real_lines["geometry"].to_numpy()).all()
+
+
+def test_missing_file_names_the_download_command(tmp_path):
+    with pytest.raises(FileNotFoundError, match="transmission_grid.download"):
+        resolve_data_file(tmp_path / "none.parquet")
