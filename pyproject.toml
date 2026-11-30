@@ -1,7 +1,7 @@
 [project]
 name = "transmission-grid"
-version = "0.1.0"
-description = "Companion code for the Medium article 'Processing Millions of Transmission Records for Power Grid Infrastructure Analysis at Scale': HIFLD statistics, critical corridors, voltage hierarchy, owners, GeoJSON and capacity."
+version = "0.2.0"
+description = "Companion code for the Medium article 'Processing Millions of Transmission Records for Power Grid Infrastructure Analysis at Scale': HIFLD line statistics, geodesic lengths, voltage bands, substation corridors, owners and a GeoJSON map."
 readme = "README.md"
 requires-python = ">=3.12"
 license = { text = "MIT" }
@@ -11,6 +11,8 @@ dependencies = [
     "numpy>=2.0",
     "pandas>=2.2",
     "pyarrow>=17.0",
+    "pyproj>=3.6",
+    "shapely>=2.0",
 ]
 
 [project.scripts]

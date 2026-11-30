@@ -1,112 +1,46 @@
-Data: seeded synthetic grid (seed 42, 50,000 lines)
-Total Transmission Lines: 50,000
-In service: 44,985
-Total Network Length: 470,338 miles
-Average Voltage: 288 kV
-Unique Owners: 15
-States covered: 10
-Overhead / underground lines: 47,404 / 2,596
-
-Voltage class distribution:
-  345-765      22,372 (44.74%)
-  220-287      20,199 (40.40%)
-  100-161       7,429 (14.86%)
-
-Top 10 Utilities by Line Count:
-  American Electric Power                  |  3,417 lines |   31,830 miles
-  Southern Company                         |  3,411 lines |   31,431 miles
-  Xcel Energy                              |  3,399 lines |   32,069 miles
-  Dominion Energy                          |  3,399 lines |   32,435 miles
-  SPP                                      |  3,364 lines |   31,167 miles
-  FirstEnergy                              |  3,345 lines |   31,246 miles
-  Duke Energy                              |  3,345 lines |   32,012 miles
-  ERCOT                                    |  3,329 lines |   30,678 miles
-  MISO                                     |  3,322 lines |   30,663 miles
-  Entergy                                  |  3,312 lines |   30,826 miles
-
-Grid Connectivity Analysis:
-  Backbone lines (>=345 kV): 22,372 (44.7%)
-  Unique substations: 1,000
-  Maximum parallel lines: 3
-
-Top 10 Critical Transmission Corridors:
-Substation 1                   Substation 2                   Lines  Max kV   Score 
-------------------------------------------------------------------------------------------
-SUB_987                        SUB_598                        2      765      86.2  
-SUB_184                        SUB_660                        3      765      85.7  
-SUB_189                        SUB_211                        2      765      76.0  
-SUB_443                        SUB_324                        3      500      74.7  
-SUB_159                        SUB_132                        2      765      74.4  
-SUB_567                        SUB_56                         2      765      74.1  
-SUB_319                        SUB_499                        2      765      73.3  
-SUB_148                        SUB_697                        2      765      73.1  
-SUB_270                        SUB_42                         2      765      73.1  
-SUB_924                        SUB_636                        2      765      72.9  
-
-Transmission Grid Voltage Hierarchy:
-==========================================================================================
-
-Ultra-High Voltage (>=500 kV)
-  Lines: 4,941 (9.9% of total)
-  Network length: 45,376 miles
-  Average voltage: 553 kV
-  Unique owners: 15
-  Overhead: 95.0%
-
-Extra-High Voltage (345-499 kV)
-  Lines: 17,431 (34.9% of total)
-  Network length: 164,393 miles
-  Average voltage: 345 kV
-  Unique owners: 15
-  Overhead: 94.8%
-
-High Voltage (220-344 kV)
-  Lines: 20,199 (40.4% of total)
-  Network length: 190,600 miles
-  Average voltage: 230 kV
-  Unique owners: 15
-  Overhead: 94.8%
-
-Sub-Transmission (100-219 kV)
-  Lines: 7,429 (14.9% of total)
-  Network length: 69,969 miles
-  Average voltage: 138 kV
-  Unique owners: 15
-  Overhead: 94.7%
-
-Major Transmission Owners:
-Utility                                  Lines    Miles      Avg kV   In Service
-------------------------------------------------------------------------------------------
-American Electric Power                  3,417    31,830     287      89.8%
-Southern Company                         3,411    31,431     290      90.1%
-Dominion Energy                          3,399    32,435     287      89.5%
-Xcel Energy                              3,399    32,069     286      90.3%
-SPP                                      3,364    31,167     289      91.1%
-Duke Energy                              3,345    32,012     290      89.3%
-FirstEnergy                              3,345    31,246     289      90.0%
-ERCOT                                    3,329    30,678     288      90.2%
-MISO                                     3,322    30,663     289      90.0%
-Entergy                                  3,312    30,826     287      88.8%
-CAISO                                    3,302    30,549     289      90.1%
-Berkshire Hathaway Energy                3,289    31,690     285      90.2%
-Exelon                                   3,283    31,499     288      89.7%
-NextEra Energy                           3,272    30,878     290      90.5%
-PJM                                      3,211    31,364     290      89.8%
-
-Generated interactive grid map: outputs/grid_map.geojson
-  Lines included: 10,000
-  Total available: 50,000
-
-Transmission Capacity Analysis
-Forecast Peak Load: 28,500 MW
-Total Corridor Capacity: 149,400 MW
-Utilization: 19.1%
-Capacity Adequate: Yes
-
-Corridor Breakdown:
-  SUB_987: 53,550 MW (107 lines)
-  SUB_184: 50,250 MW (97 lines)
-  SUB_189: 45,600 MW (94 lines)
-
-figure: figures/voltage_hierarchy.png
-figure: figures/utility_territories.png
+HIFLD electric power transmission lines (HIFLD Next v1.0.0); SHA-256 6424d928d7fa4eeceb501ec23b3c2c5149824530690d1df392b1bbfde17c0bdd (the recorded file)
+Lines: 94,619, status recorded as in service: 73,684
+Length: 591,711 miles, geodesic on the WGS84 ellipsoid from the mapped geometry
+Shape__Length / Web Mercator metres: median 1.0000 (0.1-99.9% 1.0000-1.0000); the column is not used for lengths
+Voltage known for 80,371 lines, median 115 kV; INFERRED = Y on 59,111 lines
+Named owners: 626; owner not available on 18,040 lines (19.1%)
+Overhead: 93,499, underground: 475
+HIFLD voltage classes:
+  100-161         44,665
+  UNDER 100       30,348
+  220-287          7,305
+  345              2,602
+  500                815
+  735 AND ABOVE       46
+  DC                  14
+  SUB 100              1
+Voltage bands (share of lines with a known voltage):
+  500 kV and above      860 lines   1.1%    32,254 miles    69 owners   99.9% overhead
+  345-499 kV          2,607 lines   3.2%    66,414 miles   154 owners   98.8% overhead
+  220-344 kV          7,260 lines   9.0%    88,867 miles   185 owners   99.5% overhead
+  100-219 kV         42,367 lines  52.7%   237,113 miles   479 owners   99.4% overhead
+  Below 100 kV       27,277 lines  33.9%   119,384 miles   426 owners   99.6% overhead
+Substation pairs at 345 kV or more with both ends named: 1326; 1136 with one mapped line
+  1 pairs share names but not locations in at least one record; those records are not counted as parallel
+  1000 kV  1 line(s)   844.1 miles  CELILO - SYLMAR EAST (BONNEVILLE POWER ADMINISTRATION)
+   765 kV  1 line(s)   161.7 miles  HANGING ROCK - JEFFERSON (owner not available)
+   765 kV  1 line(s)   134.4 miles  MARCY - MASSENA (NIAGARA MOHAWK POWER CORP.)
+   765 kV  1 line(s)   126.3 miles  BAKER - BROADFORD (765 KV) (owner not available)
+   765 kV  1 line(s)   125.3 miles  GREENTOWN - JEFFERSON (DUKE ENERGY INDIANA, LLC)
+   765 kV  1 line(s)   117.2 miles  MARYSVILLE - SORENSON (INDIANA MICHIGAN POWER CO)
+   765 kV  1 line(s)   110.8 miles  JEFFERSON - ROCKPORT STATION (owner not available)
+   765 kV  1 line(s)   109.3 miles  FLATLICK - MARYSVILLE (AMERICAN ELECTRIC POWER CO., INC)
+   765 kV  1 line(s)    96.8 miles  ROCKPORT STATION - SULLIVAN (owner not available)
+   765 kV  1 line(s)    90.7 miles  DUMONT - WILTON (COMED)
+Owners with the most lines:
+  GEORGIA POWER CO                          3216 lines   15,602 miles  median 115 kV  recorded in service  94.0%
+  PACIFICORP                                2744 lines   18,374 miles  median 115 kV  recorded in service  10.5%
+  ALABAMA POWER CO                          2663 lines   11,228 miles  median 115 kV  recorded in service  95.5%
+  ONCOR ELECTRIC DELIVERY CO.               2569 lines   17,886 miles  median 138 kV  recorded in service  57.5%
+  TENNESSEE VALLEY AUTHORITY                2441 lines   13,658 miles  median 161 kV  recorded in service  96.4%
+  DUKE ENERGY CAROLINAS, LLC                2427 lines    9,560 miles  median 100 kV  recorded in service  91.8%
+  AMEREN ILLINOIS COMPANY                   1888 lines   10,303 miles  median  69 kV  recorded in service  67.3%
+  PACIFIC GAS & ELECTRIC COMPANY            1887 lines   15,134 miles  median  70 kV  recorded in service  91.1%
+  NIAGARA MOHAWK POWER CORP.                1717 lines    6,432 miles  median 115 kV  recorded in service  89.5%
+  OTTER TAIL POWER CO                       1303 lines    9,728 miles  median  69 kV  recorded in service  82.0%
+GeoJSON map of the backbone: 3,467 of 3,467 lines

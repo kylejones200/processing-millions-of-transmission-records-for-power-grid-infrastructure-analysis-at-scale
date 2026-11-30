@@ -33,12 +33,12 @@ def plot_voltage_hierarchy(hierarchy: dict[str, dict[str, Any]], path: Path) -> 
     """
     labels = list(hierarchy)
     fig, (ax_lines, ax_miles) = plt.subplots(1, 2, figsize=HIERARCHY_FIGSIZE, sharey=True)
-    ax_lines.barh(labels, [band["line_count"] for band in hierarchy.values()], color=BAR_COLOR)
+    ax_lines.barh(labels, [band["lines"] for band in hierarchy.values()], color=BAR_COLOR)
     ax_lines.set_xlabel("Transmission lines")
     ax_lines.invert_yaxis()
-    ax_miles.barh(labels, [band["total_miles"] for band in hierarchy.values()], color=BAR_COLOR)
-    ax_miles.set_xlabel("Network length (miles)")
-    fig.suptitle("Transmission grid by voltage class")
+    ax_miles.barh(labels, [band["miles"] for band in hierarchy.values()], color=BAR_COLOR)
+    ax_miles.set_xlabel("Geodesic length (miles)")
+    fig.suptitle("HIFLD transmission lines by voltage")
     return save_figure(fig, path)
 
 
@@ -46,20 +46,20 @@ def plot_utility_territories(territories: pd.DataFrame, path: Path) -> Path:
     """Draw line count and network miles for the largest owners.
 
     Args:
-        territories: Output of :func:`transmission_grid.analysis.map_utility_territories`.
+        territories: Output of ``TransmissionLinesService.profile_owners``.
         path: Destination image path.
 
     Returns:
         ``path``.
     """
     fig, (ax_lines, ax_miles) = plt.subplots(1, 2, figsize=OWNERS_FIGSIZE, sharey=True)
-    owners = territories["owner"].astype(str)
-    ax_lines.barh(owners, territories["total_lines"], color=BAR_COLOR)
+    owners = territories.index.astype(str)
+    ax_lines.barh(owners, territories["lines"], color=BAR_COLOR)
     ax_lines.set_xlabel("Transmission lines")
     ax_lines.invert_yaxis()
-    ax_miles.barh(owners, territories["total_miles"], color=BAR_COLOR)
-    ax_miles.set_xlabel("Network length (miles)")
-    fig.suptitle("Major transmission owners")
+    ax_miles.barh(owners, territories["miles"], color=BAR_COLOR)
+    ax_miles.set_xlabel("Geodesic length (miles)")
+    fig.suptitle("Owners with the most mapped lines")
     return save_figure(fig, path)
 
 

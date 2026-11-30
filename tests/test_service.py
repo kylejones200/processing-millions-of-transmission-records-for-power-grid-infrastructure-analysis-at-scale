@@ -1,81 +1,47 @@
-"""Tests for TransmissionLinesService against the hand-built fixture."""
+"""Service queries and summaries."""
+
+from __future__ import annotations
 
 import json
 
-import pandas as pd
 import pytest
-
-from transmission_grid.service import TransmissionLinesService
 
 
 def test_statistics(service):
     stats = service.get_statistics()
     assert stats["total_lines"] == 6
     assert stats["in_service"] == 5
-    assert stats["total_length_miles"] == pytest.approx(29.0)  # 10+10+5+2+1+1 miles
-    assert stats["avg_voltage"] == pytest.approx((765 * 2 + 500 + 345 + 230) / 5)  # code skipped
-    assert stats["unique_owners"] == 4
-    assert stats["overhead_lines"] == 5
-    assert stats["underground_lines"] == 1
-    assert stats["states_covered"] == 4
+    assert stats["named_owners"] == 3
+    assert stats["owner_missing"] == 1
+    assert stats["voltage_known"] == 5
+    assert stats["median_voltage"] == 500
+    assert (stats["overhead_lines"], stats["underground_lines"]) == (5, 1)
 
 
-def test_statistics_empty_frame_returns_empty():
-    assert TransmissionLinesService(pd.DataFrame()).get_statistics() == {}
-
-
-def test_voltage_distribution_skips_missing_code(service):
-    dist = service.get_voltage_class_distribution()
-    assert dist[0] == {"voltage_class": "345-765", "count": 4, "percentage": 80.0}
-    assert {row["voltage_class"] for row in dist} == {"345-765", "220-287"}
-
-
-def test_major_utilities_exclude_placeholder_owners(service):
-    utilities = service.get_major_utilities()
-    assert [u["name"] for u in utilities][0] == "AEP"
-    assert "NOT AVAILABLE" not in {u["name"] for u in utilities}
-    aep = utilities[0]
-    assert aep["line_count"] == 3
-    assert aep["total_miles"] == 21.0
-    assert aep["voltage_classes"] == 2
-
-
-def test_grid_connectivity(service):
-    result = service.analyze_grid_connectivity()
-    assert result["backbone_lines"] == 4
-    assert result["backbone_percentage"] == pytest.approx(66.67)
-    assert result["unique_substations"] == 9
-    assert result["max_parallel_lines"] == 2
-    assert service.analyze_grid_connectivity(region="oh")["total_lines"] == 3
+def test_voltage_class_distribution_skips_missing(service):
+    counts = service.get_voltage_class_distribution()
+    assert counts["735 AND ABOVE"] == 2
+    assert "NOT AVAILABLE" not in counts.index
 
 
 def test_filters_and_search(service):
-    assert len(service.get_lines_by_voltage_class("345-765")) == 4
-    assert len(service.get_lines_by_voltage_class("345-765", limit=2)) == 2
+    assert len(service.get_lines_by_voltage_class("735 AND ABOVE")) == 2
+    assert len(service.get_lines_by_voltage_class("735 AND ABOVE", limit=1)) == 1
     assert len(service.get_lines_by_owner("duke")) == 1
-    assert {r["ID"] for r in service.search_lines("pjm")} == {3}
-    assert {r["ID"] for r in service.search_lines("220-287")} == {5}
+    assert set(service.search_lines("pjm")["source_ID"]) == {"3"}
+    assert len(service.get_backbone()) == 4
 
 
-def test_export_for_visualization_is_valid_geojson(service):
-    geojson = service.export_for_visualization(voltage_filter="345-765")
-    json.dumps(geojson)  # serializable without custom encoders
-    assert geojson["metadata"] == {
-        "total_available": 6,
-        "displayed": 4,
-        "voltage_filter": "345-765",
-    }
-    first = geojson["features"][0]
-    assert first["geometry"]["coordinates"] == [[-82.0, 40.0], [-81.0, 41.0]]
-    assert first["properties"]["length_miles"] == 10.0
+def test_owner_profile_excludes_placeholders(service):
+    table = service.profile_owners()
+    assert table.index[0] == "AEP"
+    assert "NOT AVAILABLE" not in table.index
+    assert table.loc["AEP", "lines"] == 3
+    assert table.loc["AEP", "in_service_pct"] == pytest.approx(100.0)
 
 
-def test_export_samples_with_seed_and_skips_missing_points(service):
-    sample = service.export_for_visualization(limit=3)
-    again = service.export_for_visualization(limit=3)
-    assert sample["metadata"]["displayed"] == 3
-    assert sample == again
-    full = service.export_for_visualization()
-    last = next(f for f in full["features"] if f["properties"]["id"] == 6)
-    assert last["geometry"]["coordinates"] == [[-97.0, 30.0]]
-    assert last["properties"]["voltage"] is None
+def test_geojson_keeps_mapped_vertices(service):
+    geojson = service.export_for_visualization()
+    json.dumps(geojson)
+    assert geojson["metadata"] == {"total_available": 4, "displayed": 4}
+    assert geojson["features"][0]["geometry"]["coordinates"] == [[[-82.0, 40.0], [-81.0, 40.0]]]

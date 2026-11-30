@@ -40,3 +40,5 @@ rust/target/
 outputs/
 # HIFLD source files (download separately)
 HIFLD_Transmission_Lines.*
+# Downloaded data
+data/
